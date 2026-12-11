@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getBranding } from '@/lib/branding'
 import { ref, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -67,7 +68,7 @@ const handleRegister = async () => {
           <header class="vstack gap-2 items-center align-center mb-6">
             <MessageSquare :size="32" />
             <h2>{{ $t('auth.createAccount') }}</h2>
-            <p class="text-light">{{ $t('auth.createAccountDesc') }}</p>
+            <p class="text-light">{{ $t('auth.createAccountDesc', { name: getBranding().name }) }}</p>
           </header>
 
           <!-- No org ID in URL — show invitation required message -->

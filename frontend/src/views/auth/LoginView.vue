@@ -6,13 +6,14 @@ import { useAuthStore } from '@/stores/auth'
 import { api } from '@/services/api'
 import { toast } from '@/lib/toast'
 import { MessageSquare } from '@/lib/icons'
+import { getBranding } from '@/lib/branding'
 
 const { t } = useI18n()
 
 // Injected into index.html by the server from [app] config; absent in the Vite dev server.
-const branding: { name?: string; logo_url?: string } = (window as any).__BRANDING__ ?? {}
-const appName = branding.name || 'Whatomate'
-const logoUrl = branding.logo_url || ''
+const branding = getBranding()
+const appName = branding.name
+const logoUrl = branding.logoUrl
 
 interface SSOProvider {
   provider: string
@@ -91,6 +92,7 @@ const initiateSSO = (provider: string) => {
             <img v-if="logoUrl" :src="logoUrl" :alt="appName" height="48" />
             <MessageSquare v-else :size="32" />
             <h2>{{ $t('auth.welcomeTitle', { name: appName }) }}</h2>
+            <p v-if="branding.tagline" class="text-light"><small>{{ branding.tagline }}</small></p>
             <p class="text-light">{{ $t('auth.welcomeSubtitle') }}</p>
           </header>
 
@@ -150,6 +152,8 @@ const initiateSSO = (provider: string) => {
         <p class="text-light align-center">
           {{ $t('auth.poweredBy') }}
           <a href="https://whatomate.io/" target="_blank" rel="noopener noreferrer">Whatomate</a>
+          (AGPL-3.0) &middot;
+          <a :href="branding.sourceUrl" target="_blank" rel="noopener noreferrer">{{ $t('auth.sourceCode') }}</a>
         </p>
     </div>
   </main>

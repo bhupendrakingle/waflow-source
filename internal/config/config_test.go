@@ -26,7 +26,7 @@ func TestLoad_AppliesDefaultsForMissingFields(t *testing.T) {
 	cfg, err := config.Load(writeConfig(t, ""))
 	require.NoError(t, err)
 
-	assert.Equal(t, "Whatomate", cfg.App.Name)
+	assert.Equal(t, "WaFlow", cfg.App.Name)
 	assert.Equal(t, "development", cfg.App.Environment)
 	assert.Equal(t, "0.0.0.0", cfg.Server.Host)
 	assert.Equal(t, 8080, cfg.Server.Port)
@@ -120,7 +120,7 @@ port = 8080
 func TestLoad_EmptyConfigPathStillLoadsDefaults(t *testing.T) {
 	cfg, err := config.Load("")
 	require.NoError(t, err)
-	assert.Equal(t, "Whatomate", cfg.App.Name)
+	assert.Equal(t, "WaFlow", cfg.App.Name)
 	assert.Equal(t, 8080, cfg.Server.Port)
 }
 
@@ -269,4 +269,18 @@ func TestLoad_OutboundAllowCIDRsRejectsInvalid(t *testing.T) {
 outbound_allow_cidrs = ["auth.example.com"]
 `))
 	assert.Error(t, err)
+}
+
+func TestLoad_WaFlowBrandOnlyWhenNameEmpty(t *testing.T) {
+	cfg, err := config.Load(writeConfig(t, ""))
+	require.NoError(t, err)
+	assert.Equal(t, "WaFlow", cfg.App.Name)
+	assert.Equal(t, "Conversations that convert", cfg.App.Tagline)
+	assert.Equal(t, "branding/waflow-logo.svg", cfg.App.LogoURL)
+
+	custom, err := config.Load(writeConfig(t, "[app]\nname = \"Acme Chat\"\n"))
+	require.NoError(t, err)
+	assert.Equal(t, "Acme Chat", custom.App.Name)
+	assert.Empty(t, custom.App.Tagline)
+	assert.Empty(t, custom.App.LogoURL)
 }
