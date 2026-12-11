@@ -5,8 +5,12 @@
 # For local dev: use "localhost"
 
 [app]
-name = "Whatomate"  # Shown on the login page ("Welcome to <name>")
-logo_url = ""       # Login page logo URL; empty uses the default icon
+name = "WaFlow"              # Product name: browser tab, sidebar and login page
+tagline = "by Transformics"  # Shown under the name; empty hides it
+logo_url = ""                # Login page logo URL; empty uses the default icon
+favicon_url = ""             # Browser tab icon URL; empty uses the bundled icon
+description = ""             # Meta description; empty = "<name> - WhatsApp Business Platform"
+source_url = ""              # Public link to this deployment's source code (required by AGPL-3.0). Empty links to upstream Whatomate.
 environment = "development"  # development, staging, production
 debug = true
 encryption_key = ""  # AES-256 key for encrypting secrets at rest (32+ chars, required in production)

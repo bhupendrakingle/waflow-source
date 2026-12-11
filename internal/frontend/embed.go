@@ -4,9 +4,11 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	htmlstd "html"
 	"io/fs"
 	"net/http"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"github.com/valyala/fasthttp"
@@ -38,11 +40,42 @@ var distFS embed.FS
 // cachedIndexHTML stores the modified index.html with injected base path
 var cachedIndexHTML []byte
 
-// Branding is injected into index.html as window.__BRANDING__ for the login page.
+// Branding is injected into index.html as window.__BRANDING__ and used to set
+// the page title, meta description and favicon, so one build can be
+// white-labelled per deployment from config.toml.
 type Branding struct {
-	Name    string `json:"name"`
-	LogoURL string `json:"logo_url"`
+	Name        string `json:"name"`
+	Tagline     string `json:"tagline"`
+	LogoURL     string `json:"logo_url"`
+	FaviconURL  string `json:"favicon_url"`
+	Description string `json:"description"`
+	SourceURL   string `json:"source_url"`
 }
+
+// applyBranding rewrites the static <title>, meta description and favicon in
+// index.html. Values are HTML-escaped.
+func applyBranding(html string, b Branding) string {
+	if b.Name != "" {
+		html = titleRe.ReplaceAllLiteralString(html, "<title>"+htmlstd.EscapeString(b.Name)+"</title>")
+	}
+	desc := b.Description
+	if desc == "" && b.Name != "" {
+		desc = b.Name + " - WhatsApp Business Platform"
+	}
+	if desc != "" {
+		html = descRe.ReplaceAllLiteralString(html, `<meta name="description" content="`+htmlstd.EscapeString(desc)+`">`)
+	}
+	if b.FaviconURL != "" {
+		html = iconRe.ReplaceAllLiteralString(html, `<link rel="icon" href="`+htmlstd.EscapeString(b.FaviconURL)+`">`)
+	}
+	return html
+}
+
+var (
+	titleRe = regexp.MustCompile(`<title>[^<]*</title>`)
+	descRe  = regexp.MustCompile(`<meta name="description" content="[^"]*">`)
+	iconRe  = regexp.MustCompile(`<link rel="icon"[^>]*>`)
+)
 
 // Handler returns a fasthttp handler that serves the embedded frontend files
 // basePath should be empty string for root deployment or "/subpath" for subdirectory
@@ -71,6 +104,7 @@ func Handler(basePath string, branding Branding) fasthttp.RequestHandler {
 	}
 	baseTag := fmt.Sprintf(`<head><base href="%s">`, baseHref)
 	modifiedHTML := strings.Replace(string(indexContent), "<head>", baseTag, 1)
+	modifiedHTML = applyBranding(modifiedHTML, branding)
 
 	// Inject base path and branding before </head>. json.Marshal escapes <, > and &,
 	// so config values cannot break out of the script tag.

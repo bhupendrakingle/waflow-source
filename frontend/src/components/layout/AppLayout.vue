@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { getBranding } from '@/lib/branding'
+const branding = getBranding()
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -125,7 +127,7 @@ const handleLogout = async () => {
       </button>
       <RouterLink to="/" class="hstack gap-2">
         <MessageSquare :size="16" aria-hidden="true" />
-        <strong>Whatomate</strong>
+        <strong>{{ branding.name }}</strong>
       </RouterLink>
     </header>
 

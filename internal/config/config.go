@@ -103,8 +103,12 @@ type CallingConfig struct {
 }
 
 type AppConfig struct {
-	Name          string `koanf:"name"`        // Shown on the login page ("Welcome to <name>")
+	Name          string `koanf:"name"`        // Product name: browser tab, sidebar, login page ("Welcome to <name>")
+	Tagline       string `koanf:"tagline"`     // Line shown under the name, e.g. "by Transformics"; empty hides it
 	LogoURL       string `koanf:"logo_url"`    // Login page logo; empty uses the default icon
+	FaviconURL    string `koanf:"favicon_url"` // Browser tab icon; empty uses the bundled favicon
+	Description   string `koanf:"description"` // HTML meta description; empty uses "<name> - WhatsApp Business Platform"
+	SourceURL     string `koanf:"source_url"`  // Link to this deployment's source code (AGPL-3.0 section 13); empty uses upstream Whatomate
 	Environment   string `koanf:"environment"` // development, staging, production
 	Debug         bool   `koanf:"debug"`
 	EncryptionKey string `koanf:"encryption_key"` // AES-256 key for encrypting secrets at rest
@@ -276,7 +280,10 @@ func normalizePublicURL(raw string) (string, error) {
 
 func setDefaults(cfg *Config) {
 	if cfg.App.Name == "" {
-		cfg.App.Name = "Whatomate"
+		cfg.App.Name = "WaFlow"
+	}
+	if cfg.App.SourceURL == "" {
+		cfg.App.SourceURL = "https://github.com/shridarpatil/whatomate"
 	}
 	if cfg.App.Environment == "" {
 		cfg.App.Environment = "development"
