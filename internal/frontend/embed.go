@@ -74,7 +74,7 @@ func applyBranding(html string, b Branding) string {
 var (
 	titleRe = regexp.MustCompile(`<title>[^<]*</title>`)
 	descRe  = regexp.MustCompile(`<meta name="description" content="[^"]*">`)
-	iconRe  = regexp.MustCompile(`<link rel="icon"[^>]*>`)
+	iconRe  = regexp.MustCompile(`<link rel="(?:icon|alternate icon|apple-touch-icon)"[^>]*>`)
 )
 
 // Handler returns a fasthttp handler that serves the embedded frontend files

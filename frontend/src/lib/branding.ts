@@ -14,7 +14,7 @@ export function getBranding(): Branding {
   return {
     name: raw.name || 'WaFlow',
     tagline: raw.tagline ?? 'by Transformics',
-    logoUrl: raw.logo_url || '',
+    logoUrl: raw.logo_url || 'branding/waflow-logo.svg',
     sourceUrl: raw.source_url || UPSTREAM_SOURCE,
   }
 }
