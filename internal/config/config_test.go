@@ -270,3 +270,17 @@ outbound_allow_cidrs = ["auth.example.com"]
 `))
 	assert.Error(t, err)
 }
+
+func TestLoad_WaFlowBrandOnlyWhenNameEmpty(t *testing.T) {
+	cfg, err := config.Load(writeConfig(t, ""))
+	require.NoError(t, err)
+	assert.Equal(t, "WaFlow", cfg.App.Name)
+	assert.Equal(t, "Conversations that convert", cfg.App.Tagline)
+	assert.Equal(t, "branding/waflow-logo.svg", cfg.App.LogoURL)
+
+	custom, err := config.Load(writeConfig(t, "[app]\nname = \"Acme Chat\"\n"))
+	require.NoError(t, err)
+	assert.Equal(t, "Acme Chat", custom.App.Name)
+	assert.Empty(t, custom.App.Tagline)
+	assert.Empty(t, custom.App.LogoURL)
+}

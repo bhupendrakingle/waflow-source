@@ -19,14 +19,16 @@ licence notices are kept unchanged (see `LICENSE`).
 | Setting       | What it changes                                   | Default             |
 |---------------|---------------------------------------------------|---------------------|
 | `name`        | Browser tab title, mobile top bar, login heading  | `WaFlow`            |
-| `tagline`     | Line under the login heading                      | `by Transformics`   |
-| `logo_url`    | Logo on the login page                            | bundled WaFlow logo |
+| `tagline`     | Line under the login heading                      | `Conversations that convert` (WaFlow only) |
+| `logo_url`    | Logo on the login page                            | WaFlow / by Transformics logo (WaFlow only) |
 | `favicon_url` | Browser tab icon                                  | bundled WaFlow icon |
 | `description` | Search/preview description of the page            | `<name> - WhatsApp Business Platform` |
 | `source_url`  | "Source code" link on the login page (AGPL)       | upstream Whatomate  |
 
-One image can serve several white-label installs: give each install its own
-`config.toml`.
+Leave `name`, `tagline` and `logo_url` empty for the full WaFlow brand. When
+`name` is set to a client's brand, the WaFlow tagline and logo are dropped and
+only what that install configures is shown, so one image can serve several
+white-label installs, each with its own `config.toml`.
 
 ## Switching the live server to WaFlow (for the developer)
 
@@ -42,9 +44,9 @@ chatbot flows, contacts and chat history are not touched.
    `image: ghcr.io/bhupendrakingle/waflow:<commit-sha>` (keep the
    `127.0.0.1:8080:8080` port binding). Note the old image line for rollback.
 4. **Edit `/opt/whatomate/config.toml`**, `[app]` section: add the settings
-   above. For WaFlow itself only `source_url` is needed: the WaFlow logo and
-   favicon are built in, and `name`/`tagline` default to "WaFlow" / "by
-   Transformics". Set `logo_url`/`favicon_url` only for a client's own brand.
+   above. For WaFlow itself only `source_url` is needed, and the existing
+   `name = "Whatomate"` line must be removed or emptied: the WaFlow logo,
+   favicon, name and tagline are all built in.
 5. **Restart:** `cd /opt/whatomate && docker compose pull app && docker compose up -d`
 6. **Check:** `docker compose ps` shows all containers running; the login page
    at https://wa.transformics.co.in shows WaFlow; send a test WhatsApp message

@@ -280,7 +280,15 @@ func normalizePublicURL(raw string) (string, error) {
 
 func setDefaults(cfg *Config) {
 	if cfg.App.Name == "" {
+		// No name configured: use the full WaFlow brand. A deployment that sets
+		// its own name gets no WaFlow tagline or logo unless it asks for them.
 		cfg.App.Name = "WaFlow"
+		if cfg.App.Tagline == "" {
+			cfg.App.Tagline = "Conversations that convert"
+		}
+		if cfg.App.LogoURL == "" {
+			cfg.App.LogoURL = "branding/waflow-logo.svg"
+		}
 	}
 	if cfg.App.SourceURL == "" {
 		cfg.App.SourceURL = "https://github.com/shridarpatil/whatomate"
