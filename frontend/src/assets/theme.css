@@ -629,9 +629,25 @@
   nav[data-section-tabs] a:hover { color: var(--foreground); }
   nav[data-section-tabs] a[aria-current] { color: var(--foreground); box-shadow: inset 0 -2px 0 var(--primary); }
 
+  /* Phones: the menu button in the top bar. Oat leaves it with the button's white
+     text colour on a light bar, so the three lines were invisible; make it a clear
+     44px tap target. */
+  @media (max-width: 768px) {
+    [data-sidebar-toggle] {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.75rem; height: 2.75rem; padding: 0;
+      color: var(--foreground); background-color: var(--card);
+      svg { width: 1.25rem; height: 1.25rem; }
+    }
+  }
+
   /* Phones: let the page header grow when the description wraps. */
   @media (max-width: 48rem) {
-    [data-page-header] { height: auto; min-height: 4rem; padding-block: 0.75rem; }
+    [data-page-header] { height: auto; min-height: 4rem; padding: 0.75rem 1rem; flex-wrap: wrap; row-gap: 0.75rem; }
+    /* Title keeps the row; the action buttons drop to their own row below it,
+       so a long title or two buttons never squeeze the title into a thin column. */
+    [data-page-header] > .flex-1 { flex-basis: 10rem; }
+    [data-page-actions] { flex-basis: 100%; flex-wrap: wrap; }
   }
   @media (max-width: 48rem) {
     table[data-stack] tbody td::before { font-size: 0.75rem; color: var(--muted-foreground); }
@@ -640,6 +656,7 @@
 
   /* In-page section menu (settings). */
   .settings-shell > nav[data-subnav] { background-color: var(--card); border-inline-end: 1px solid var(--border); }
+  @media (max-width: 48rem) { .settings-shell > nav[data-subnav] { border-inline-end: 0; border-block-end: 1px solid var(--border); } }
   nav[data-subnav] {
     small { font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); }
     a { border-radius: var(--radius-small); color: var(--foreground); text-decoration: none; font-size: 0.875rem; }
