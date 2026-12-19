@@ -8,7 +8,7 @@ export interface Branding {
   sourceUrl: string
 }
 
-const UPSTREAM_SOURCE = 'https://github.com/shridarpatil/whatomate'
+const WAFLOW_SOURCE = 'https://github.com/bhupendrakingle/waflow-source'
 
 const WAFLOW_DEFAULTS = {
   name: 'WaFlow',
@@ -22,6 +22,6 @@ export function getBranding(): Branding {
     name: raw.name || WAFLOW_DEFAULTS.name,
     tagline: raw.tagline || '',
     logoUrl: raw.logo_url || '',
-    sourceUrl: raw.source_url || UPSTREAM_SOURCE,
+    sourceUrl: raw.source_url || WAFLOW_SOURCE,
   }
 }
