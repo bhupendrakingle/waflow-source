@@ -10,10 +10,12 @@ licence notices are kept unchanged (see `LICENSE`).
 - Keep `LICENSE` and the upstream copyright notices.
 - Anyone who uses WaFlow over the web must be able to get the source code of
   the exact version they are using. This repository stays private; its `main`
-  branch is copied automatically to the public repository
-  [bhupendrakingle/waflow-source](https://github.com/bhupendrakingle/waflow-source) on every push
-  (`.github/workflows/publish-source.yml`). The login page's "Source code"
-  link points there by default.
+  branch is copied to the public repository
+  [bhupendrakingle/waflow-source](https://github.com/bhupendrakingle/waflow-source).
+  The login page's "Source code" link points there by default.
+- **Refresh the public copy before every server update**, so it matches what
+  clients use: `git push https://github.com/bhupendrakingle/waflow-source main:main`
+  (or ask Claude in the WaFlow project to do it).
 - Keep client secrets, client configs and deployment notes out of this
   repository: everything on `main` becomes public.
 - Changes made here stay under AGPL-3.0.
