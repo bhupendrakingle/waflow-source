@@ -47,9 +47,15 @@ type Branding struct {
 	Name        string `json:"name"`
 	Tagline     string `json:"tagline"`
 	LogoURL     string `json:"logo_url"`
+	LogoDarkURL string `json:"logo_dark_url"`
 	FaviconURL  string `json:"favicon_url"`
 	Description string `json:"description"`
 	SourceURL   string `json:"source_url"`
+
+	VendorName        string `json:"vendor_name"`
+	VendorURL         string `json:"vendor_url"`
+	VendorLogoURL     string `json:"vendor_logo_url"`
+	VendorLogoDarkURL string `json:"vendor_logo_dark_url"`
 }
 
 // applyBranding rewrites the static <title>, meta description and favicon in

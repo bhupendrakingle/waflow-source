@@ -9,9 +9,14 @@
 # own brand, set name (and optionally tagline and logo_url).
 name = ""                    # Product name: browser tab, mobile top bar, login page. Empty = "WaFlow"
 tagline = ""                 # Shown under the login heading. Empty = "Conversations that convert" for WaFlow, hidden for custom names
+logo_dark_url = ""           # Login page logo in dark mode. Empty = WaFlow dark logo for WaFlow, else logo_url
 logo_url = ""                # Login page logo URL. Empty = WaFlow logo (WaFlow / by Transformics) for WaFlow, none for custom names
 favicon_url = ""             # Browser tab icon URL; empty uses the bundled WaFlow icon
 description = ""             # Meta description; empty = "<name> - WhatsApp Business Platform"
+vendor_name = ""             # "by <vendor>" badge in sidebar and login page. Empty = Transformics (WaFlow only), hidden for custom names
+vendor_url = ""              # Link for the vendor badge
+vendor_logo_url = ""         # Vendor logo (light mode); empty shows vendor_name as text
+vendor_logo_dark_url = ""    # Vendor logo (dark mode); empty uses vendor_logo_url
 source_url = ""              # Public link to this deployment's source code (required by AGPL-3.0). Empty links to the public WaFlow source (https://github.com/bhupendrakingle/waflow-source).
 environment = "development"  # development, staging, production
 debug = true

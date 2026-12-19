@@ -870,9 +870,15 @@ func setupRoutes(g *fastglue.Fastglue, app *handlers.App, lo logf.Logger, basePa
 			Name:        cfg.App.Name,
 			Tagline:     cfg.App.Tagline,
 			LogoURL:     cfg.App.LogoURL,
+			LogoDarkURL: cfg.App.LogoDarkURL,
 			FaviconURL:  cfg.App.FaviconURL,
 			Description: cfg.App.Description,
 			SourceURL:   cfg.App.SourceURL,
+
+			VendorName:        cfg.App.VendorName,
+			VendorURL:         cfg.App.VendorURL,
+			VendorLogoURL:     cfg.App.VendorLogoURL,
+			VendorLogoDarkURL: cfg.App.VendorLogoDarkURL,
 		})
 		// Catch-all for frontend routes
 		g.GET("/{path:*}", func(r *fastglue.Request) error {

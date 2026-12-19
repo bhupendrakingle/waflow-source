@@ -103,15 +103,20 @@ type CallingConfig struct {
 }
 
 type AppConfig struct {
-	Name          string `koanf:"name"`        // Product name: browser tab, sidebar, login page ("Welcome to <name>")
-	Tagline       string `koanf:"tagline"`     // Line shown under the name, e.g. "by Transformics"; empty hides it
-	LogoURL       string `koanf:"logo_url"`    // Login page logo; empty uses the default icon
-	FaviconURL    string `koanf:"favicon_url"` // Browser tab icon; empty uses the bundled favicon
-	Description   string `koanf:"description"` // HTML meta description; empty uses "<name> - WhatsApp Business Platform"
-	SourceURL     string `koanf:"source_url"`  // Link to this deployment's source code (AGPL-3.0 section 13); empty uses the public WaFlow source
-	Environment   string `koanf:"environment"` // development, staging, production
-	Debug         bool   `koanf:"debug"`
-	EncryptionKey string `koanf:"encryption_key"` // AES-256 key for encrypting secrets at rest
+	Name              string `koanf:"name"`                 // Product name: browser tab, sidebar, login page ("Welcome to <name>")
+	Tagline           string `koanf:"tagline"`              // Line shown under the name, e.g. "by Transformics"; empty hides it
+	LogoURL           string `koanf:"logo_url"`             // Login page logo; empty uses the default icon
+	LogoDarkURL       string `koanf:"logo_dark_url"`        // Login page logo in dark mode; empty uses logo_url
+	FaviconURL        string `koanf:"favicon_url"`          // Browser tab icon; empty uses the bundled favicon
+	Description       string `koanf:"description"`          // HTML meta description; empty uses "<name> - WhatsApp Business Platform"
+	VendorName        string `koanf:"vendor_name"`          // "by <vendor>" badge in sidebar and login page; empty hides it
+	VendorURL         string `koanf:"vendor_url"`           // Link for the vendor badge
+	VendorLogoURL     string `koanf:"vendor_logo_url"`      // Vendor logo for light mode; empty shows vendor_name as text
+	VendorLogoDarkURL string `koanf:"vendor_logo_dark_url"` // Vendor logo for dark mode; empty uses vendor_logo_url
+	SourceURL         string `koanf:"source_url"`           // Link to this deployment's source code (AGPL-3.0 section 13); empty uses the public WaFlow source
+	Environment       string `koanf:"environment"`          // development, staging, production
+	Debug             bool   `koanf:"debug"`
+	EncryptionKey     string `koanf:"encryption_key"` // AES-256 key for encrypting secrets at rest
 }
 
 type ServerConfig struct {
@@ -288,6 +293,15 @@ func setDefaults(cfg *Config) {
 		}
 		if cfg.App.LogoURL == "" {
 			cfg.App.LogoURL = "branding/waflow-logo.svg"
+			if cfg.App.LogoDarkURL == "" {
+				cfg.App.LogoDarkURL = "branding/waflow-logo-dark.svg"
+			}
+		}
+		if cfg.App.VendorName == "" {
+			cfg.App.VendorName = "Transformics"
+			cfg.App.VendorURL = "https://transformics.co.in/"
+			cfg.App.VendorLogoURL = "branding/transformics-logo.png"
+			cfg.App.VendorLogoDarkURL = "branding/transformics-logo-dark.png"
 		}
 	}
 	if cfg.App.SourceURL == "" {

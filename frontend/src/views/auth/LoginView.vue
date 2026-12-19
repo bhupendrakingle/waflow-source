@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
@@ -7,13 +7,16 @@ import { api } from '@/services/api'
 import { toast } from '@/lib/toast'
 import { MessageSquare } from '@/lib/icons'
 import { getBranding } from '@/lib/branding'
+import { useColorMode } from '@/composables/useColorMode'
+import VendorBadge from '@/components/layout/VendorBadge.vue'
 
 const { t } = useI18n()
 
 // Injected into index.html by the server from [app] config; absent in the Vite dev server.
 const branding = getBranding()
 const appName = branding.name
-const logoUrl = branding.logoUrl
+const { isDark } = useColorMode()
+const logoUrl = computed(() => (isDark.value ? branding.logoDarkUrl : branding.logoUrl))
 
 interface SSOProvider {
   provider: string
@@ -89,7 +92,7 @@ const initiateSSO = (provider: string) => {
     <div class="auth-panel vstack gap-4">
         <article class="card">
           <header class="vstack gap-2 items-center align-center mb-6">
-            <img v-if="logoUrl" :src="logoUrl" :alt="appName" height="48" />
+            <img v-if="logoUrl" :src="logoUrl" :alt="appName" height="64" />
             <MessageSquare v-else :size="32" />
             <h2>{{ $t('auth.welcomeTitle', { name: appName }) }}</h2>
             <p v-if="branding.tagline" class="text-light"><small>{{ branding.tagline }}</small></p>
@@ -149,6 +152,9 @@ const initiateSSO = (provider: string) => {
             </p>
           </footer>
         </article>
+        <p v-if="branding.vendor.name" class="align-center">
+          <VendorBadge />
+        </p>
         <p class="text-light align-center">
           {{ $t('auth.poweredBy') }}
           <a href="https://whatomate.io/" target="_blank" rel="noopener noreferrer">Whatomate</a>
