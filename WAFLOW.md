@@ -29,6 +29,7 @@ licence notices are kept unchanged (see `LICENSE`).
 | `logo_url`    | Logo on the login page                            | WaFlow / by Transformics logo (WaFlow only) |
 | `favicon_url` | Browser tab icon                                  | bundled WaFlow icon |
 | `description` | Search/preview description of the page            | `<name> - WhatsApp Business Platform` |
+| `vendor_name`, `vendor_url`, `vendor_logo_url`, `vendor_logo_dark_url` | "by Transformics" logo badge at the bottom of the sidebar and on the login page | Transformics (WaFlow only) |
 | `source_url`  | "Source code" link on the login page (AGPL)       | public WaFlow source |
 
 Leave `name`, `tagline` and `logo_url` empty for the full WaFlow brand. When

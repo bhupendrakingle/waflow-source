@@ -10,6 +10,7 @@ import { wsService } from '@/services/websocket'
 import { authService } from '@/services/api'
 import OrganizationSwitcher from './OrganizationSwitcher.vue'
 import UserMenu from './UserMenu.vue'
+import VendorBadge from './VendorBadge.vue'
 import SettingsNav from './SettingsNav.vue'
 import ActiveCallPanel from '@/components/calling/ActiveCallPanel.vue'
 import { ScrollToTop } from '@/components/shared'
@@ -204,6 +205,9 @@ const handleLogout = async () => {
 
       <footer>
         <UserMenu @logout="handleLogout" />
+        <div v-if="branding.vendor.name" class="align-center mt-2">
+          <VendorBadge />
+        </div>
       </footer>
     </aside>
 

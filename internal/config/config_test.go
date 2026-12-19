@@ -277,10 +277,13 @@ func TestLoad_WaFlowBrandOnlyWhenNameEmpty(t *testing.T) {
 	assert.Equal(t, "WaFlow", cfg.App.Name)
 	assert.Equal(t, "Conversations that convert", cfg.App.Tagline)
 	assert.Equal(t, "branding/waflow-logo.svg", cfg.App.LogoURL)
+	assert.Equal(t, "Transformics", cfg.App.VendorName)
+	assert.Equal(t, "branding/transformics-logo.png", cfg.App.VendorLogoURL)
 
 	custom, err := config.Load(writeConfig(t, "[app]\nname = \"Acme Chat\"\n"))
 	require.NoError(t, err)
 	assert.Equal(t, "Acme Chat", custom.App.Name)
 	assert.Empty(t, custom.App.Tagline)
 	assert.Empty(t, custom.App.LogoURL)
+	assert.Empty(t, custom.App.VendorName)
 }
